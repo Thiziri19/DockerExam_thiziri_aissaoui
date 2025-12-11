@@ -7,13 +7,13 @@ Todolist est une application de gestion des tâches utilisant Node.js et Postgre
 1. Créer un réseau Docker appelé `todolist`. Ce réseau devra être de type `bridge`.
 
     ```shell
-    # FIXME: écrire la commande ici
+    # docker network create todolist
     ```
 
 2. Créer un volume Docker appelé `todolist-dbdata`.
 
     ```shell
-    # FIXME: écrire la commande ici
+    # docker volume create todolist-dbdata
     ```
 
 3. Créer et démarrer un conteneur de base de données. Le conteneur devra avoir les caractéristiques suivantes :
@@ -29,7 +29,8 @@ Todolist est une application de gestion des tâches utilisant Node.js et Postgre
     - Le conteneur devra s'exécuter en arrière-plan.
 
     ```shell
-    # FIXME: écrire la commande ici
+    #  docker  run  --network todolist -d --name todolist-db -e PORT=5432 -p "3000:5432" -v db-data:/var/lib/postgresql/data -e POSTGRES_DB=todolist
+      -e POSTGRES_USER=todo-user -e POSTGRES_PASSWORD=toto_secret  postgres:17-alpine
     ```
 
 4. Écrire un `Dockerfile` permettant de conteneuriser l'application Todolist. Ce `Dockerfile` devra exécuter les instructions suivantes pour construire l'image :
@@ -51,7 +52,7 @@ Todolist est une application de gestion des tâches utilisant Node.js et Postgre
 6. Construire l'image à l'aide du `Dockerfile` nouvellement créé. L'image devra être taguée avec `<username>/todolist:latest` (Remplacer `<username>` par votre nom d'utilisateur Docker Hub).
 
     ```shell
-    # FIXME: écrire la commande ici
+    # docker build -t thiziriai/todolist:latest 
     ```
 
 7. Créer et démarrer un nouveau conteneur applicatif. Le conteneur devra avoir les caractéristiques suivantes :
@@ -64,13 +65,15 @@ Todolist est une application de gestion des tâches utilisant Node.js et Postgre
     - Le conteneur devra s'exécuter en arrière-plan.
 
     ```shell
-    # FIXME: écrire la commande ici
+    # docker run --network todolist -d -name todolist-app -e DATABASE_URL=postgresql:
+//todo-user:todo-secret@todolist-db:5432/todolist?schema=public -e PORT=4173 -p 
+  "8123:4173" -t  thiziriai/todolist:latest
     ```
 
 8. Vérifier le bon fonctionnement de l'application en écrivant ci-dessous le code secret affiché sur le site.
 
     ```output
-    # FIXME: écrire le code secret ici
+    # 
     ```
 
 9. Une fois que vous vous êtes assuré.e du bon fonctionnement de l'application, il va falloir l'arrêter.
@@ -78,37 +81,37 @@ Todolist est une application de gestion des tâches utilisant Node.js et Postgre
     Arrêtez le conteneur `todolist-app`.
 
     ```shell
-    # FIXME: écrire la commande ici
+    # docker stop todolist-app
     ```
 
 10. Arrêtez le conteneur `todolist-db`.
 
     ```shell
-    # FIXME: écrire la commande ici
+    # docker stop todolist-db
     ```
 
 11. Supprimez tous les conteneurs non utilisés sur votre machine.
 
     ```shell
-    # FIXME: écrire la commande ici
+    # docker stop prune
     ```
 
 12. Supprimez le volume `todolist-dbdata`.
 
     ```shell
-    # FIXME: écrire la commande ici
+    # docker rm todolist-dbdata
     ```
 
 13. Supprimez le réseau `todolist`.
 
     ```shell
-    # FIXME: écrire la commande ici
+    # docker rm network todolist
     ```
 
 14. ⭐ **Bonus :** Pousser tous les tags de votre image sur votre repository Docker Hub.
 
     ```shell
-    # FIXME: écrire la commande ici
+    # git push origin .....
     ```
 
 Bon courage !
